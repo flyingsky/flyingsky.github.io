@@ -1,0 +1,77 @@
+name: Issue to Jekyll Post
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  create_post:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'en-post') ||
+      contains(github.event.issue.labels.*.name, 'zh-post')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create post from issue
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          BODY: ${{ github.event.issue.body }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+          LABELS: ${{ toJson(github.event.issue.labels.*.name) }}
+        run: |
+          DATE=$(date +%Y-%m-%d)
+          DATETIME=$(date +"%Y-%m-%d %H:%M:%S %z")
+
+          # Determine target folder and categories based on label
+          if echo "$LABELS" | grep -q '"zh-post"'; then
+            TARGET_DIR="chinese/_posts"
+            CATEGORIES="categories chinese"
+          else
+            TARGET_DIR="_posts"
+            CATEGORIES="home"
+          fi
+
+          # Ensure target directory exists
+          mkdir -p "$TARGET_DIR"
+
+          # Convert title to lowercase ASCII slug; fallback to post-<issue_num> for Chinese-only titles
+          SLUG=$(echo "$TITLE" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g' | sed -E 's/^-|-$//g')
+          if [ -z "$SLUG" ]; then
+            SLUG="post-${ISSUE_NUM}"
+          fi
+
+          FILENAME="${TARGET_DIR}/${DATE}-${SLUG}.md"
+
+          cat <<EOF > "$FILENAME"
+          ---
+          layout: post
+          title: "$TITLE"
+          date: $DATETIME
+          categories: $CATEGORIES
+          ---
+
+          $BODY
+          EOF
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "$FILENAME"
+          git commit -m "Add new post: $TITLE (from #$ISSUE_NUM)"
+          git push
+
+      - name: Close issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed'
+            })
