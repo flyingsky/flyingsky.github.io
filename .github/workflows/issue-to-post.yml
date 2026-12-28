@@ -40,7 +40,7 @@ jobs:
           # Determine target folder and categories based on label
           if echo "$LABELS" | grep -q '"zh-post"'; then
             TARGET_DIR="chinese/_posts"
-            CATEGORIES="categories chinese"
+            CATEGORIES="chinese"
           else
             TARGET_DIR="_posts"
             CATEGORIES="home"
