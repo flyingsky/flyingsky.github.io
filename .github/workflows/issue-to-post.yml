@@ -11,12 +11,16 @@ permissions:
 jobs:
   create_post:
     if: >-
-      contains(github.event.issue.labels.*.name, 'en-post') ||
-      contains(github.event.issue.labels.*.name, 'zh-post')
+      (contains(github.event.issue.labels.*.name, 'en-post') ||
+       contains(github.event.issue.labels.*.name, 'zh-post')) &&
+      !contains(github.event.issue.labels.*.name, 'draft')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+
+      - name: Install pypinyin
+        run: pip install pypinyin
 
       - name: Create post from issue
         env:
@@ -40,11 +44,15 @@ jobs:
           # Ensure target directory exists
           mkdir -p "$TARGET_DIR"
 
-          # Convert title to lowercase ASCII slug; fallback to post-<issue_num> for Chinese-only titles
-          SLUG=$(echo "$TITLE" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g' | sed -E 's/^-|-$//g')
-          if [ -z "$SLUG" ]; then
-            SLUG="post-${ISSUE_NUM}"
-          fi
+          # Convert title (including Chinese) to clean lowercase Pinyin slug
+          SLUG=$(python3 -c '
+          import re, os
+          from pypinyin import lazy_pinyin
+          title = os.environ["TITLE"].strip()
+          pinyin_title = "-".join(lazy_pinyin(title)).lower()
+          slug = re.sub(r"[^a-z0-9]+", "-", pinyin_title).strip("-")
+          print(slug if slug else f"post-{os.environ[\"ISSUE_NUM\"]}")
+          ')
 
           FILENAME="${TARGET_DIR}/${DATE}-${SLUG}.md"
 
@@ -66,7 +74,7 @@ jobs:
           git push
 
       - name: Close issue
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         with:
           script: |
             github.rest.issues.update({
