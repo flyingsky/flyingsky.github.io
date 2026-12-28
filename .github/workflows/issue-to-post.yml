@@ -2,11 +2,16 @@ name: Issue to Jekyll Post
 
 on:
   issues:
-    types: [opened, labeled]
+    types: [labeled]
+
+concurrency:
+  group: issue-to-post-${{ github.event.issue.number }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
   issues: write
+  actions: write
 
 jobs:
   create_post:
@@ -49,9 +54,10 @@ jobs:
           import re, os
           from pypinyin import lazy_pinyin
           title = os.environ["TITLE"].strip()
+          issue_num = os.environ["ISSUE_NUM"]
           pinyin_title = "-".join(lazy_pinyin(title)).lower()
           slug = re.sub(r"[^a-z0-9]+", "-", pinyin_title).strip("-")
-          print(slug if slug else f"post-{os.environ[\"ISSUE_NUM\"]}")
+          print(slug if slug else f"post-{issue_num}")
           ')
 
           FILENAME="${TARGET_DIR}/${DATE}-${SLUG}.md"
