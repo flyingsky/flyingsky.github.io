@@ -73,6 +73,11 @@ jobs:
           git commit -m "Add new post: $TITLE (from #$ISSUE_NUM)"
           git push
 
+      - name: Trigger Jekyll deploy workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run jekyll.yml --ref master
+
       - name: Close issue
         uses: actions/github-script@v8
         with:
