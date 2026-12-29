@@ -35,4 +35,22 @@ comments: true
   </ul>
 </div>
 
-{% include comments.html %}
+<!-- comments -->
+<div class="comments" style="margin-top: 2rem;">
+  <script src="https://giscus.app/client.js"
+          data-repo="flyingsky/flyingsky.github.io"
+          data-repo-id="MDEwOlJlcG9zaXRvcnkxNTUxODg3Ng=="
+          data-category="General"
+          data-category-id="DIC_kwDOAOzMnM4DOoIK"
+          data-mapping="title"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="preferred_color_scheme"
+          data-lang="{% if page.categories contains 'chinese' %}zh-CN{% else %}en{% endif %}"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async>
+  </script>
+</div>
