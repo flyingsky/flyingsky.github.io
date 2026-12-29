@@ -251,7 +251,9 @@ h6,
 .post-title,
 .archive-item a,
 /* Individual post page heading */
-.post-header h1 {
+.post-header h1,
+/* related post title */
+.related-posts h3{
   text-transform: capitalize;
 }
 
