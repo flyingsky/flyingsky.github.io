@@ -5,6 +5,8 @@ date: 2026-12-28 02:15:24 +0000
 categories: home
 ---
 
+![Muse AI from Meta](https://pbs.twimg.com/card_img/2136864286932873216/Q6Ntsl6I?format=jpg&name=small)
+
 Finally I started to use personal agent Muse in December. It feels so great so I have to share my experience. The most important feeling is we should build something for agent not human beings in the future. In the early time we may do some agent optimization like SEO. BY the way I don't understand why Amazon disallows agent access, maybe it cause much traffic. But I believe it will cancel that policy because agent is the trend.
 
 First it works. It connects to your gmail account to read your email to know you, your schedule, your shopping, your communication with your kid's school,etc. If you want to return something just tell Muse the stuff. Muse will find the original shopping confirmation email, then start a refund email to the right email address. After your confirmation, Muse sends out the email. Some highlights here. It uses voice input majorly. The voice recognition rate is very high, even higher than Google's Gemini. I tried Claude voice input, which cannot recognize my foreigner accent. Muse actually is a multi modal input, except voice it also supports text and image and video. But I didn't try video. The merchant replied my email, then Muse read it and prepare a reply to continue the communication. Eventually it get a replacement without much effort. The voice input makes much easier. For any risk work it will ask your confirmation, for example sending email.
