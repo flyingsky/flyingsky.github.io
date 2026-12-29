@@ -338,6 +338,11 @@ h6,
     margin-top: 0.666em;
     margin-bottom: 1.333em;
   }
+
+  .px-responsive {
+    padding-right: 1.0rem;
+    padding-left: 1.0rem;
+  }
 }
 
 @media screen and (min-width: 48em) {
@@ -397,11 +402,6 @@ h6,
     border-bottom: none;
     margin-bottom: .333em;
     padding-bottom: 0;
-  }
-
-  .px-responsive {
-    padding-right: 1.0rem;
-    padding-left: 1.0rem;
   }
 }
 
